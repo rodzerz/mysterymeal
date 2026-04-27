@@ -14,6 +14,7 @@ Route::get('/api/recipes', [RecipeController::class, 'index']);
 Route::post('/api/recipes', [RecipeController::class, 'store']);
 Route::get('/api/recipes/favorites', [RecipeController::class, 'favorites']);
 Route::get('/api/recipes/{recipe}', [RecipeController::class, 'show']);
+Route::delete('/api/recipes/{recipe}', [RecipeController::class, 'destroy']);
 Route::post('/api/recipes/{recipe}/favorite', [RecipeController::class, 'toggleFavorite']);
 
 // Minigame endpoints
@@ -27,7 +28,8 @@ Route::get('/recipes', function () {
 })->name('recipes');
 
 Route::get('/minigame', function () {
-    return view('minigame.play');
-})->name('minigame');
+    return redirect('/minigame/index.html');
+});
 
 Route::get('/recipe/{recipe}', [RecipeController::class, 'showPage'])->name('recipe.show');
+

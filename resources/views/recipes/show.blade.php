@@ -282,6 +282,11 @@
                             <a href="{{ route('recipes') }}" class="primary-btn rounded-2xl px-5 py-3 text-sm font-semibold">
                                 Find Similar Recipes
                             </a>
+                            @if($recipe['source'] === 'custom')
+                                <button id="deleteBtn" class="secondary-btn rounded-2xl px-5 py-3 text-sm font-semibold text-slate-100 border border-rose-400/30 hover:bg-rose-500/10">
+                                    🗑️ Delete Recipe
+                                </button>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -459,7 +464,41 @@
             }
         }
 
+        async function deleteRecipe() {
+            if (!confirm('Delete this custom recipe? This cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/recipes/${recipeId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    window.location.href = '{{ route('recipes') }}';
+                    return;
+                }
+
+                alert(data.message || 'Unable to delete recipe.');
+            } catch (error) {
+                console.error('Error deleting recipe:', error);
+                alert('Unable to delete recipe. Please try again.');
+            }
+        }
+
         favoriteBtn.addEventListener('click', toggleFavorite);
+
+        const deleteBtn = document.getElementById('deleteBtn');
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', deleteRecipe);
+        }
         
         // Update button style based on initial state
         if (isFavorite) {

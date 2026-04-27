@@ -136,7 +136,7 @@
                         <a href="/recipes" class="primary-btn rounded-2xl px-5 py-3 text-sm font-semibold">
                             Find recipes
                         </a>
-                        <a href="/minigame" class="secondary-btn rounded-2xl px-5 py-3 text-sm font-semibold text-slate-100">
+                        <a href="/minigame/index.html" class="secondary-btn rounded-2xl px-5 py-3 text-sm font-semibold text-slate-100">
                             Play the minigame
                         </a>
                         <button id="refreshDashboard" class="secondary-btn rounded-2xl px-5 py-3 text-sm font-semibold text-slate-100">

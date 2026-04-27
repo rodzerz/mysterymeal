@@ -412,6 +412,35 @@ class RecipeController extends Controller
     }
 
     /**
+     * Delete a custom recipe.
+     */
+    public function destroy(Request $request, Recipe $recipe): JsonResponse
+    {
+        if ($this->recipeSource($recipe) !== 'custom') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Only custom recipes can be deleted.',
+            ], 403);
+        }
+
+        DB::transaction(function () use ($request, $recipe) {
+            $recipe->products()->detach();
+            $recipe->delete();
+
+            $favoriteIds = $this->favoriteIds($request);
+            if (in_array($recipe->id, $favoriteIds, true)) {
+                $favoriteIds = array_values(array_filter($favoriteIds, fn ($id) => $id !== $recipe->id));
+                $request->session()->put(self::FAVORITES_SESSION_KEY, $favoriteIds);
+            }
+        });
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Custom recipe deleted successfully.',
+        ]);
+    }
+
+    /**
      * Return only the favorite recipes for the current session.
      */
     public function favorites(Request $request): JsonResponse
